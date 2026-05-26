@@ -12,7 +12,7 @@ HEADERS = {
 async def post_issue_comment(issue_number: int, body: str) -> dict:
     url = f"{BASE_URL}/repos/{GITHUB_REPO}/issues/{issue_number}/comments"
     async with httpx.AsyncClient(timeout=15) as client:
-        resp = client.post(url, headers=HEADERS, json={"body": body})
+        resp = await client.post(url, headers=HEADERS, json={"body": body})
         resp.raise_for_status()
         return resp.json()
 

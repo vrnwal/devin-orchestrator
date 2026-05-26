@@ -20,7 +20,7 @@ def build_prompt(repo: str, issue_number: int, title: str, body: str) -> str:
 async def create_session(repo: str, issue_number: int, title: str, body: str) -> dict:
     prompt = build_prompt(repo, issue_number, title, body)
     async with httpx.AsyncClient(timeout=30) as client:
-        resp = client.post(
+        resp = await client.post(
             f"{BASE_URL}/sessions",
             headers=HEADERS,
             json={"prompt": prompt},
@@ -31,7 +31,7 @@ async def create_session(repo: str, issue_number: int, title: str, body: str) ->
 
 async def get_session(session_id: str) -> dict:
     async with httpx.AsyncClient(timeout=30) as client:
-        resp = client.get(f"{BASE_URL}/sessions/{session_id}", headers=HEADERS)
+        resp = await client.get(f"{BASE_URL}/sessions/{session_id}", headers=HEADERS)
         resp.raise_for_status()
         return resp.json()
 
