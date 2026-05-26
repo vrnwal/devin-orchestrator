@@ -17,15 +17,15 @@ async def post_issue_comment(issue_number: int, body: str) -> dict:
         return resp.json()
 
 
-def build_completion_comment(session_id: str, pr_url: str | None) -> str:
-    session_url = f"https://app.devin.ai/sessions/{session_id}"
+def build_completion_comment(session_url: str | None, pr_url: str | None) -> str:
+    session_ref = session_url or "(session URL unavailable)"
     if pr_url:
         return (
             f"Devin completed remediation.\n"
-            f"Session: {session_url}\n"
+            f"Session: {session_ref}\n"
             f"PR: {pr_url}"
         )
     return (
         f"Devin session completed (no PR opened).\n"
-        f"Session: {session_url}"
+        f"Session: {session_ref}"
     )

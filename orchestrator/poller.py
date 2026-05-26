@@ -47,8 +47,8 @@ async def poll_sessions(engine):
 
             if devin.is_terminal(status):
                 log.info(f"Session {session.id} is terminal ({status}), posting comment")
-                comment = github.build_completion_comment(session.id, pr_url)
-                await github.post_issue_comment(session.issue_number, comment)
+                comment = github.build_completion_comment(s.session_url, pr_url)
+                await github.post_issue_comment(s.issue_number, comment)
 
         except Exception as exc:
             log.error(f"Error polling session {session.id}: {exc}")

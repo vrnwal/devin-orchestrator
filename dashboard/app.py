@@ -20,7 +20,7 @@ try:
         from sqlmodel import text
         rows = db.exec(text(
             "SELECT id, issue_number, issue_title, repo, status, started_at, "
-            "completed_at, pr_url FROM session ORDER BY started_at DESC"
+            "completed_at, pr_url, session_url FROM session ORDER BY started_at DESC"
         )).all()
 except Exception as e:
     st.error(f"Could not connect to database: {e}")
@@ -32,7 +32,7 @@ if not rows:
 
 df = pd.DataFrame(rows, columns=[
     "id", "issue_number", "issue_title", "repo", "status",
-    "started_at", "completed_at", "pr_url"
+    "started_at", "completed_at", "pr_url", "session_url"
 ])
 df["started_at"] = pd.to_datetime(df["started_at"])
 df["completed_at"] = pd.to_datetime(df["completed_at"])
@@ -61,10 +61,7 @@ st.divider()
 # --- Table ---
 st.subheader("Recent Sessions")
 
-display = df[["id", "issue_number", "issue_title", "status", "started_at", "pr_url"]].copy()
-display["devin_url"] = display["id"].apply(
-    lambda sid: f"https://app.devin.ai/sessions/{sid}"
-)
+display = df[["id", "issue_number", "issue_title", "status", "started_at", "pr_url", "session_url"]].copy()
 
 st.dataframe(
     display,
@@ -76,7 +73,7 @@ st.dataframe(
         "status": st.column_config.TextColumn("Status", width="small"),
         "started_at": st.column_config.DatetimeColumn("Started", width="medium"),
         "pr_url": st.column_config.LinkColumn("PR URL", width="medium"),
-        "devin_url": st.column_config.LinkColumn("Devin Session", width="medium"),
+        "session_url": st.column_config.LinkColumn("Devin Session", width="medium"),
     },
     hide_index=True,
 )

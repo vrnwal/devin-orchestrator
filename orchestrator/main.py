@@ -61,6 +61,7 @@ async def handle_issue_opened(payload: dict):
         repo=repo,
         status="running",
         started_at=datetime.utcnow(),
+        session_url=data.get("url"),
         raw_response_json=json.dumps(data),
     )
     with DBSession(engine) as db:
